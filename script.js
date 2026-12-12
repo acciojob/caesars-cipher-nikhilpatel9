@@ -34,9 +34,17 @@ const lookup = {
 function rot13(encodedStr) {
   let decodedArr =""; // Your Result goes here
   // Only change code below this line
-	for(let i=0;i<encodedStr.length;i++){
-		decodedArr+=lookup[encodedStr[i]];
-	}
+	for (let i = 0; i < encodedStr.length; i++) {
+    const char = encodedStr[i];
+      const code = char.charCodeAt(0);
+    
+    if (code >= 65 && code <= 90) {
+      const shifted = ((code - 65 + 13) % 26) + 65;
+      decodedArr += String.fromCharCode(shifted);
+    } else {
+      decodedArr += char;
+    }
+  }
   return decodedArr; //return decodedArr
 }
 
